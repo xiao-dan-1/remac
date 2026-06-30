@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    修改网卡 MAC 地址工具
+    remac - MAC 地址修改工具（交互菜单版）
 .DESCRIPTION
     支持有线网卡（注册表写入）和 Wi-Fi 网卡（Windows MAC 随机化）。
     自动检测网卡类型，选择最优路径。
@@ -185,7 +185,7 @@ function Get-CurrentSSID {
 }
 
 function Update-WlanProfileSeed([string]$SSID) {
-    $tempDir = Join-Path $env:TEMP "mac_tool_$(Get-Random)"
+    $tempDir = Join-Path $env:TEMP "remac_$(Get-Random)"
     New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
     try {
         netsh wlan export profile name="$SSID" folder="$tempDir" key=clear 2>$null | Out-Null
@@ -332,7 +332,7 @@ function Main {
     Clear-Host
 
     Write-Host "========================================" -ForegroundColor Cyan
-    Write-Host "        MAC 地址修改工具 v1.0" -ForegroundColor Cyan
+    Write-Host "            remac v1.0" -ForegroundColor Cyan
     Write-Host "========================================" -ForegroundColor Cyan
     Write-Host ""
 

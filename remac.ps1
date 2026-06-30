@@ -1,13 +1,13 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    MAC 地址修改工具（命令行版）
+    remac - MAC 地址修改工具（命令行版）
 .EXAMPLE
-    mac.cmd -Random
-    mac.cmd -Mac 02-AB-CD-EF-12-34
-    mac.cmd -Restore
-    mac.cmd -Random -Adapter "Wi-Fi"
-    mac.cmd -List
+    remac -Random
+    remac -Mac 02-AB-CD-EF-12-34
+    remac -Restore
+    remac -Random -Adapter "Wi-Fi"
+    remac -List
 .NOTES
     需要管理员权限运行
 #>
@@ -32,7 +32,7 @@ function Ensure-Admin {
         if ($Restore) { $argList += '-Restore' }
         if ($Adapter) { $argList += "-Adapter `"$Adapter`"" }
         $joined = $argList -join ' '
-        $outFile = Join-Path $env:TEMP "mac_tool_out_$PID.txt"
+        $outFile = Join-Path $env:TEMP "remac_out_$PID.txt"
         if (Test-Path $outFile) { Remove-Item $outFile -Force }
         # 提权进程逐行写入（每行独立 open/close）
         $script = @"
@@ -204,7 +204,7 @@ function Get-CurrentSSID {
 }
 
 function Update-WlanProfileSeed([string]$SSID) {
-    $tempDir = Join-Path $env:TEMP "mac_tool_$(Get-Random)"
+    $tempDir = Join-Path $env:TEMP "remac_$(Get-Random)"
     New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
     try {
         netsh wlan export profile name="$SSID" folder="$tempDir" key=clear 2>$null | Out-Null
@@ -480,12 +480,12 @@ if ($Restore) {
 
 # 无参数: 帮助
 Write-Host ''
-Write-Host 'MAC 地址修改工具 (命令行版)' -ForegroundColor Cyan
+Write-Host 'remac - MAC 地址修改工具' -ForegroundColor Cyan
 Write-Host ''
 Write-Host '用法:' -ForegroundColor White
-Write-Host '  mac -List                       列出所有物理网卡'
-Write-Host '  mac -Random                     随机生成 MAC (自动选网卡)'
-Write-Host '  mac -Random -Adapter Wi-Fi      指定网卡随机 MAC'
-Write-Host '  mac -Mac 02-AB-CD-EF-12-34      设置指定 MAC'
-Write-Host '  mac -Restore                    还原为硬件原始 MAC'
+Write-Host '  remac -List                       列出所有物理网卡'
+Write-Host '  remac -Random                     随机生成 MAC (自动选网卡)'
+Write-Host '  remac -Random -Adapter Wi-Fi      指定网卡随机 MAC'
+Write-Host '  remac -Mac 02-AB-CD-EF-12-34      设置指定 MAC'
+Write-Host '  remac -Restore                    还原为硬件原始 MAC'
 Write-Host ''
